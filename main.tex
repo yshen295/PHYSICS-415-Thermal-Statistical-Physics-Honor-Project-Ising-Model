@@ -1,0 +1,537 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{setspace}
+\usepackage{hyperref}
+\usepackage{graphicx}
+\setstretch{1.06}
+
+
+\title{\textbf{PHYS 415 Honor Project:\\A Brief Introduction to the Ising Model}}
+\author{
+Instructor: Prof. Ilya Esterlis\\
+Author: Yufei Shen
+}
+\date{}
+\begin{document}
+
+\maketitle
+
+\section{Introduction}
+
+A central question in statistical mechanics is how simple local interactions can produce macroscopic order. Ferromagnetism is a natural example: although each microscopic magnetic moment is small, a large collection of interacting moments can collectively align below a critical temperature. The Ising model is the simplest lattice model that captures this idea.
+
+In the Ising model, each lattice site carries a spin variable
+\[
+\sigma_i=\pm1,
+\]
+and neighboring spins prefer to align. In the standard physical convention, the Hamiltonian is
+\begin{equation}
+H=-J\sum_{\langle i,j\rangle}\sigma_i \sigma_j-h\sum_i \sigma_i,
+\label{eq:H}
+\end{equation}
+where \(J>0\) is the ferromagnetic coupling and \(h\) is an external magnetic field. The corresponding partition function is
+\begin{equation}
+Z=\sum_{\{\sigma_i=\pm1\}} e^{-\beta H},
+\qquad
+\beta=\frac{1}{T}.
+\label{eq:Z}
+\end{equation}
+
+The Ising model is important because it makes the competition between energy and entropy completely explicit. The interaction term in Eq.~\eqref{eq:H} favors aligned spins, while thermal fluctuations favor disorder. In one dimension, thermal disorder wins at any nonzero temperature. In two dimensions, however, a true phase transition occurs. This is why the two-dimensional Ising model is one of the standard models for spontaneous symmetry breaking and critical phenomena.
+
+\section{1D Approach: Transfer Matrix and the Absence of a Phase Transition \cite{Note20}}
+
+It is useful to begin with the one-dimensional Ising chain with periodic boundary conditions and zero external field,
+\begin{equation}
+H_{1D}=-J\sum_{i=1}^{N}\sigma_i \sigma_{i+1},
+\qquad \sigma_{N+1}=\sigma_1.
+\label{eq:H1D}
+\end{equation}
+The partition function can be written in transfer-matrix form:
+\begin{equation}
+Z_N=\sum_{\{\sigma_i\}} \prod_{i=1}^{N} e^{\beta J \sigma_i \sigma_{i+1}}
+=\mathrm{Tr}\, T^N,
+\label{eq:ZNtransfer}
+\end{equation}
+where the transfer matrix is
+\begin{equation}
+T=
+\begin{pmatrix}
+e^{\beta J} & e^{-\beta J}\\
+e^{-\beta J} & e^{\beta J}
+\end{pmatrix}.
+\label{eq:T}
+\end{equation}
+The eigenvalues of \(T\) are
+\begin{equation}
+\lambda_{\pm}=e^{\beta J}\pm e^{-\beta J}
+=2\cosh(\beta J),\; 2\sinh(\beta J).
+\label{eq:eigs}
+\end{equation}
+Using Eq.~\eqref{eq:ZNtransfer}, we obtain
+\begin{equation}
+Z_N=\lambda_+^N+\lambda_-^N.
+\label{eq:ZNeigs}
+\end{equation}
+In the thermodynamic limit \(N\to\infty\), the free energy per spin is determined by the largest eigenvalue,
+\begin{equation}
+f_{1D}
+=-T \lim_{N\to\infty}\frac{1}{N}\ln Z_N
+=-T \ln\!\big(2\cosh(\beta J)\big).
+\label{eq:f1D}
+\end{equation}
+
+The key point is that Eq.~\eqref{eq:f1D} is analytic for every finite temperature. Therefore, the one-dimensional Ising model has no finite-temperature phase transition. This is the first indication that dimensionality matters. In one dimension, isolated domain walls cost only a finite energy, so they proliferate as soon as \(T>0\), destroying long-range order.
+
+\section{2D Approach: Bragg--Williams mean field theory\cite{Note20}}
+
+To study the two-dimensional Ising model, one may first use Bragg--Williams mean-field theory. The basic approximation is to replace the microscopic environment of each spin by the average magnetization
+\begin{equation}
+m=\frac{1}{N}\sum_i \sigma_i.
+\label{eq:mdef}
+\end{equation}
+If \(N_+\) and \(N_-\) denote the numbers of up and down spins, then
+\begin{equation}
+N_\pm=\frac{N}{2}(1\pm m).
+\label{eq:Npm}
+\end{equation}
+
+\subsection{Energy and entropy}
+
+On a lattice with coordination number \(Z_d\) which count the nearest neigboor of one lattice site. In 2D lattice $Z_d = 4$ and in 3D $Z_d = 6$. Bragg--Williams theory approximates the energy per site by
+\begin{equation}
+E = -J\sum_{n,n'} \sigma_n\sigma_{n'}\approx -\frac{1}{2}Z_dJm^2
+\label{eq:um}
+\end{equation}
+The factor \(1/2\) is required because each nearest-neighbor bond is counted twice in the sum of Eq.~\eqref{eq:H}. 
+
+The entropy is estimated by counting the number of configurations with fixed \(m\):
+\begin{equation}
+\Omega(m)=\frac{N!}{N_+!N_-!}.
+\label{eq:Omega}
+\end{equation}
+Using Stirling's approximation, \(\ln N! \approx N\ln N-N\), we find the entropy per site
+\begin{equation}
+\frac{S(m)}{N}
+=
+-\frac{1+m}{2}\ln\!\left(\frac{1+m}{2}\right)
+-\frac{1-m}{2}\ln\!\left(\frac{1-m}{2}\right).
+\label{eq:Sm}
+\end{equation}
+
+Combining Eqs.~\eqref{eq:um} and \eqref{eq:Sm}, the Helmholtz free energy particle is
+\begin{equation}
+f(m,T)=
+-\frac{1}{2}Z_dJm^2
++ T
+\left[
+\frac{1+m}{2}\ln\!\left(\frac{1+m}{2}\right)
++\frac{1-m}{2}\ln\!\left(\frac{1-m}{2}\right)
+\right].
+\label{eq:fBW}
+\end{equation}
+
+\subsection{Critical behavior near $T\approx T_c$}
+
+We can observe the phase transition explicitly by expand Eq.~\eqref{eq:fBW} for small \(m\), defining $Tc\equiv Z_dJ$:
+\begin{equation}
+f(m,T)=\frac{1}{2}(T-T_c)m^2+\frac{T}{12}m^4+O(m^6).
+\label{eq:LandauBW}
+\end{equation}
+Equation~\eqref{eq:LandauBW} shows that the coefficient of \(m^2\) changes sign at \(T_c\). For \(T>T_c\), the minimum is at \(m=0\), corresponding to the disordered paramagnetic phase. For \(T<T_c\), the minimum moves to nonzero \(m\), signaling spontaneous magnetization and a second-order phase transition.
+
+Minimizing Eq.~\eqref{eq:LandauBW} below \(T_c\) gives
+\begin{equation}
+m^2 = \frac{3(T_c-T)}{T},
+\qquad T<T_c,
+\label{eq:mnearTc}
+\end{equation}
+so the magnetization vanishes continuously at the critical point. This is the mean-field picture of symmetry breaking.
+
+
+For temperature $T < T_c$, the equilibrium magnetization is found by minimizing Eq.~\eqref{eq:fBW}. Setting
+\[
+\frac{\partial f}{\partial m}=0
+\]
+gives
+\[
+-T_cm+\frac{T}{2}\ln\!\left(\frac{1+m}{1-m}\right)=0.
+\]
+Rearranging this equation yields the Bragg--Williams self-consistency relation
+\begin{equation}
+m=\tanh(\frac{T_cm}{T}).
+\label{eq:BWself}
+\end{equation}
+Equation~\eqref{eq:BWself} is the central mean-field equation used in this section.
+
+In low temperature limit $ T \to 0$ we see that $\tanh(\frac{T_cm}{T})$ saturates to 1 so $m$ saturates to 1. We can see more explicitly by plotting out the different cases.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.9\textwidth]{ising_plot.png}
+    \caption{Nearest neighbor approximation solutions for the Ising model at various temperature regimes. For $T < T_c$, non-trivial solutions for magnetization $m$ emerge at the intersections of the identity line and the $\tanh$ curves.}
+    \label{fig:ising_mf}
+\end{figure}
+
+\newpage
+
+\section{Kramers--Wannier Transfer-Matrix method in 2D}
+
+To approach the exact solution provided by Onsager\cite{Onsager}, we introduce Transfer-matrix method to simplify the partition function. We consider the zero external field two-dimensional Ising model on a square lattice, using the Hamiltonian we presented in the beginning~\eqref{eq:H}, taking $h_i = 0$ we can calculate the partition function is
+\begin{equation}
+    Z = \sum_{\{\sigma_i=\pm1\}}
+    \exp\left[
+        K\sum_{\langle ij\rangle}\sigma_i\sigma_j
+    \right],
+    \qquad 
+    K \equiv \frac{J}{T}.
+\end{equation}
+Here \(K\) is the dimensionless coupling. Large \(K\) means low temperature, and small \(K\) means high temperature.
+
+\subsection{Screw construction}
+
+In Kramers--Wannier method, we rewrite the two-dimensional lattice as a one-dimensional sequence of spin additions. It is only a bookkeeping device for the partition function.
+
+We imagine building the square lattice one spin at a time along an infinite screw, see Kramer and Wannier's original paper \cite{KramersWannier} Fig.2-4 to understand this more concretely. Suppose the screw has pitch \(n\). At each step, we remember the previous \(n\) spins:
+\begin{equation}
+    (\sigma_{n-1},\sigma_{n-2},\dots,\sigma_1,\sigma_0).
+\end{equation}
+These \(n\) spins form the current ``boundary'' or ``memory'' of the partially built lattice.
+
+We define
+\begin{equation}
+    A(\sigma_{n-1},\sigma_{n-2},\dots,\sigma_0)
+\end{equation}
+to be the partial partition sum of the already-built part of the lattice, with the last \(n\) spins fixed to the values
+\begin{equation}
+    \sigma_{n-1},\sigma_{n-2},\dots,\sigma_0.
+\end{equation}
+
+Since each spin has two possible values, there are
+\begin{equation}
+    2^n
+\end{equation}
+possible boundary configurations. Therefore \(A\) can be regarded as a \(2^n\)-component vector:
+\begin{equation}
+    A =
+    \begin{pmatrix}
+        A(+,+,\dots,+)\\
+        A(+,+,\dots,-)\\
+        \vdots\\
+        A(-,-,\dots,-)
+    \end{pmatrix}.
+\end{equation}
+each component of the vector A contains one specific arrangement order of spins.
+
+\subsection{Spin addition}
+
+Now add a new spin \(\sigma_n\). In the screw geometry, this new spin is adjacent to two old spins
+$\sigma_{n-1}$ and $\sigma_0$.
+
+Therefore the Boltzmann factor introduced by adding \(\sigma_n\) is
+\begin{equation}
+    \exp\left[
+        K\sigma_n(\sigma_{n-1}+\sigma_0)
+    \right].
+\end{equation}
+
+Before adding \(\sigma_n\), the remembered block is
+\begin{equation}
+    (\sigma_{n-1},\sigma_{n-2},\dots,\sigma_1,\sigma_0).
+\end{equation}
+After adding \(\sigma_n\), the remembered block becomes
+\begin{equation}
+    (\sigma_n,\sigma_{n-1},\dots,\sigma_2,\sigma_1).
+\end{equation}
+
+Thus \(\sigma_0\) is no longer part of the memory block. We say that \(\sigma_0\) is the ``forgotten'' spin.
+
+This does not mean that \(\sigma_0\) is deleted from the lattice. It only means that all future interactions involving \(\sigma_0\) have already been accounted for. Since \(\sigma_0\) is now an internal spin, we must sum over its two possible values: $\sigma_0=\pm 1$.
+
+Hence the update rule is
+\begin{equation}
+\begin{aligned}
+    A_{\text{new}}(\sigma_n,\sigma_{n-1},\dots,\sigma_1)
+    &=
+    \sum_{\sigma_0=\pm1}
+    \exp\left[
+        K\sigma_n(\sigma_{n-1}+\sigma_0)
+    \right]
+    A_{\text{old}}(\sigma_{n-1},\dots,\sigma_1,\sigma_0).
+\end{aligned}
+\label{eq:transfer-update}
+\end{equation}
+
+\subsection{From summation to matrix representation}
+
+Equation \eqref{eq:transfer-update} has the form of a matrix multiplication. Define a transfer matrix \(\mathfrak M(K)\) by
+\begin{equation}
+    A_{\text{new}} = \mathfrak M(K) A_{\text{old}}.
+\end{equation}
+
+To make the matrix element explicit, define the old configuration as
+\begin{equation}
+    \mathbf s = (s_{n-1},s_{n-2},\dots,s_0),
+\end{equation}
+and the new configuration as
+\begin{equation}
+    \mathbf s' = (s'_{n-1},s'_{n-2},\dots,s'_0).
+\end{equation}
+The new configuration comes from shifting the old one and adding one new spin:
+\begin{equation}
+    s'_{n-1}=\sigma_n,
+    \qquad
+    s'_{n-2}=s_{n-1},
+    \qquad
+    s'_{n-3}=s_{n-2},
+    \qquad
+    \dots,
+    \qquad
+    s'_0=s_1.
+\end{equation}
+
+Therefore the old and new configurations must satisfy the overlap condition
+\begin{equation}
+    s'_j = s_{j+1},
+    \qquad
+    j=0,1,\dots,n-2.
+\end{equation}
+The only old spin not fixed by the new configuration is \(s_0\), the forgotten spin.
+
+The transfer matrix element is therefore
+\begin{equation}
+    \mathfrak M_{\mathbf s',\mathbf s}(K)
+    =
+    \left[
+        \prod_{j=0}^{n-2}
+        \delta_{s'_j,s_{j+1}}
+    \right]
+    \exp\left[
+        K s'_{n-1}(s_{n-1}+s_0)
+    \right].
+\label{eq:matrix-element}
+\end{equation}
+
+The product of Kronecker deltas enforces the shift of the memory block. Because only \(s_0=\pm1\) remains free, each row of \(\mathfrak M(K)\) has only two nonzero entries. Thus \(\mathfrak M(K)\) is a sparse \(2^n\times 2^n\) matrix.
+
+\subsection{Conversion to eigenvalue problem}
+
+For a very long screw, adding one more spin should not change the shape of the boundary-weight vector. It can only multiply it by an overall growth factor. Therefore we impose
+\begin{equation}
+    A_{\text{new}} = \lambda A_{\text{old}}.
+\end{equation}
+Using
+\begin{equation}
+    A_{\text{new}}=\mathfrak M(K)A_{\text{old}},
+\end{equation}
+we obtain
+\begin{equation}
+    \mathfrak M(K)A = \lambda A.
+\label{eq:eigenvalue-problem}
+\end{equation}
+Thus \(A\) is an eigenvector of the transfer matrix, and \(\lambda\) is its eigenvalue.
+
+For a finite system with \(N\) spins and periodic boundary conditions along the screw, the partition function can be written schematically as
+\begin{equation}
+    Z_N(K) = \operatorname{Tr}\left[\mathfrak M(K)^N\right]
+    =
+    \sum_i \lambda_i(K)^N.
+\end{equation}
+In the thermodynamic limit, similar to the 1D case example, the largest eigenvalue dominates:
+\begin{equation}
+    Z_N(K) \sim \lambda_{\max}(K)^N.
+\end{equation}
+Therefore the free energy per spin is
+\begin{equation}
+    f(K)
+    =
+    -T\ln \lambda_{\max}(K).
+\end{equation}
+
+\section{Further Discussion}
+
+The Bragg-Williams approximation gives a simple mean-field picture of the two-dimensional Ising model. Instead of treating the correlations between neighboring spins exactly, it replaces the surrounding spins by an average magnetization. In this picture, the phase transition is understood as the point where the free energy changes from having one minimum at zero magnetization to having two symmetry-related minima with nonzero magnetization. This captures the basic physical idea of spontaneous symmetry breaking, but it does not keep the detailed local structure of the square lattice. As a result, the Bragg-Williams approximation predicts the existence of a phase transition, but it does not give the exact critical temperature or the correct singular behavior near the transition.
+
+The Kramers-Wannier transfer-matrix method gives a more exact way to approach the same problem. Instead of replacing local spin configurations by an average field, it rewrites the partition function in terms of a transfer matrix. The partial partition sums are collected into a vector whose components correspond to possible boundary spin configurations. Adding one more spin, or one more layer depending on the geometry, updates this vector by multiplication with the transfer matrix. For a large system, the partition function is controlled by the largest eigenvalue of this matrix. Therefore, the thermodynamic problem becomes an eigenvalue problem.
+
+This transfer-matrix viewpoint also makes it possible to introduce the Kramers-Wannier transformation. The transformation relates the transfer matrix at one temperature to another transfer matrix at a dual temperature. In physical terms, it maps the high-temperature disordered regime to the low-temperature ordered regime, see the detail calculation in Prof.Elio's notes on part 2\cite{statmech}. If the model has a unique critical point, then this critical point must be mapped to itself under the duality transformation. This self-duality condition gives the exact critical point of the square-lattice Ising model. Thus, compared with Bragg-Williams theory, the Kramers-Wannier method keeps much more of the lattice structure and gives the correct transition temperature.
+
+Onsager's solution \cite{Onsager} of the zero-field two-dimensional Ising model went further. By using the transfer-matrix method provided by Kramers and Wannier, Onsager rewrote the partition function as an eigenvalue problem for a strip of finite width wrapped on a cylinder. He then exploited the special algebraic structure of the transfer matrix, expressing the relevant operators in terms of elements of an algebra that can be decomposed into direct products of quaternion algebras. This reduced the problem to products of much simpler quadratic factors. Finally, in the thermodynamic limit, the sums over strip modes become integrals, which Onsager evaluated using elliptic-function methods. In this way he obtained the exact critical condition for the anisotropic square-lattice model,
+\[
+\sinh(2J/T_c)\sinh(2J'/T_c)=1,
+\]
+and showed that although the energy remains continuous at the transition, the specific heat diverges logarithmically there.
+
+Therefore, these three approaches give different levels of understanding. The Bragg-Williams approximation gives a simple physical picture of symmetry breaking, but it is only approximate. The Kramers-Wannier transfer-matrix method gives an exact duality relation and locates the critical point under the assumption of a unique transition. Onsager's solution completes the analysis by solving the zero-field model exactly and determining the nature of the singularity at the transition.
+
+
+\bibliographystyle{unsrt}
+\bibliography{references}
+
+\newpage
+
+\appendix
+
+\section{Appendix A: Explicit example for \(n=2\) for Eqn~\eqref{eq:transfer-update} }
+
+Take the memory size to be \(n=2\). Then the remembered spins are
+\begin{equation}
+    (\sigma_1,\sigma_0).
+\end{equation}
+There are \(2^2=4\) possible configurations:
+\begin{equation}
+    (++),\quad (+-),\quad (-+),\quad (--).
+\end{equation}
+Thus, A takes form:
+\begin{equation}
+    A =
+    \begin{pmatrix}
+        A(++)\\
+        A(+-)\\
+        A(-+)\\
+        A(--)
+    \end{pmatrix}.
+\end{equation}
+
+Now add a new spin \(\sigma_2\). The new remembered block is
+\begin{equation}
+    (\sigma_2,\sigma_1).
+\end{equation}
+The update rule is
+\begin{equation}
+    A_{\text{new}}(\sigma_2,\sigma_1)
+    =
+    \sum_{\sigma_0=\pm1}
+    e^{K\sigma_2(\sigma_1+\sigma_0)}
+    A_{\text{old}}(\sigma_1,\sigma_0).
+\end{equation}
+
+We order the components as
+\begin{equation}
+    (++),\quad (+-),\quad (-+),\quad (--).
+\end{equation}
+
+\subsection*{First row: new state \((\sigma_2,\sigma_1)=(+,+)\)}
+
+The old state must have first spin \(\sigma_1=+\), so the possible old states are
+\begin{equation}
+    (\sigma_1,\sigma_0)=(+,+),
+    \qquad
+    (\sigma_1,\sigma_0)=(+,-).
+\end{equation}
+Therefore
+\begin{equation}
+\begin{aligned}
+    A_{\text{new}}(+,+)
+    &=
+    e^{K(+)(+,+)}
+    A_{\text{old}}(+,+)
+    +
+    e^{K(+)(+,-)}
+    A_{\text{old}}(+,-)\\
+    &=
+    e^{2K}A_{\text{old}}(+,+)
+    +
+    A_{\text{old}}(+,-).
+\end{aligned}
+\end{equation}
+
+\subsection*{Second row: new state \((\sigma_2,\sigma_1)=(+,-)\)}
+
+The old state must have first spin \(\sigma_1=-\), so the possible old states are
+\begin{equation}
+    (-,+),
+    \qquad
+    (-,-).
+\end{equation}
+Therefore
+\begin{equation}
+\begin{aligned}
+    A_{\text{new}}(+,-)
+    &=
+    e^{K(+)(-,+)}
+    A_{\text{old}}(-,+)
+    +
+    e^{K(+)(-,-)}
+    A_{\text{old}}(-,-)\\
+    &=
+    A_{\text{old}}(-,+)
+    +
+    e^{-2K}A_{\text{old}}(-,-).
+\end{aligned}
+\end{equation}
+
+\subsection*{Third row: new state \((\sigma_2,\sigma_1)=(-,+)\)}
+
+The old state must have first spin \(\sigma_1=+\), so the possible old states are
+\begin{equation}
+    (+,+),
+    \qquad
+    (+,-).
+\end{equation}
+Therefore
+\begin{equation}
+\begin{aligned}
+    A_{\text{new}}(-,+)
+    &=
+    e^{K(-)(+,+)}
+    A_{\text{old}}(+,+)
+    +
+    e^{K(-)(+,-)}
+    A_{\text{old}}(+,-)\\
+    &=
+    e^{-2K}A_{\text{old}}(+,+)
+    +
+    A_{\text{old}}(+,-).
+\end{aligned}
+\end{equation}
+
+\subsection*{Fourth row: new state \((\sigma_2,\sigma_1)=(-,-)\)}
+
+The old state must have first spin \(\sigma_1=-\), so the possible old states are
+\begin{equation}
+    (-,+),
+    \qquad
+    (-,-).
+\end{equation}
+Therefore
+\begin{equation}
+\begin{aligned}
+    A_{\text{new}}(-,-)
+    &=
+    e^{K(-)(-,+)}
+    A_{\text{old}}(-,+)
+    +
+    e^{K(-)(-,-)}
+    A_{\text{old}}(-,-)\\
+    &=
+    A_{\text{old}}(-,+)
+    +
+    e^{2K}A_{\text{old}}(-,-).
+\end{aligned}
+\end{equation}
+
+Therefore
+\begin{equation}
+    A_{\text{new}}
+    =
+    \mathfrak M(K) A_{\text{old}},
+\end{equation}
+where
+\begin{equation}
+    \mathfrak M(K)
+    =
+    \begin{pmatrix}
+        e^{2K} & 1 & 0 & 0\\
+        0 & 0 & 1 & e^{-2K}\\
+        e^{-2K} & 1 & 0 & 0\\
+        0 & 0 & 1 & e^{2K}
+    \end{pmatrix}.
+\end{equation}
+
+This example shows explicitly how the sum over the forgotten spin \(\sigma_0\) becomes an ordinary matrix multiplication.
+
+
+\end{document}
